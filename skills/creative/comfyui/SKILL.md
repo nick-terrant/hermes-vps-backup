@@ -23,7 +23,11 @@ metadata:
       - creative
       - generative-ai
       - video-generation
+      - audiocraft
+      - musicgen
+      - segment-anything
     related_skills: [visual-design, programmatic-animation]
+    supersedes: [audiocraft-audio-generation, segment-anything-model]
     category: creative
 ---
 
@@ -46,6 +50,15 @@ for workflow execution.
   free-tier job, 1080p VRAM ceiling), Discord-compatible ffmpeg stitch.
   Authored by [@purzbeats](https://github.com/purzbeats). Load this whenever
   you're starting from an official template.
+- `audiocraft.md` — standalone MusicGen/AudioGen text-to-music and
+  text-to-sound generation (Python pipeline, no ComfyUI graph needed): model
+  variant table, generation params, melody/style conditioning, stereo, HF
+  Transformers path. Companions: `audiocraft-advanced-usage.md`,
+  `audiocraft-troubleshooting.md`.
+- `segment-anything.md` — zero-shot SAM segmentation: point/box/mask prompts,
+  automatic mask generation, ONNX export. Produces the masks that feed
+  inpainting/img2img pipelines. Companions: `segment-anything-advanced-usage.md`,
+  `segment-anything-troubleshooting.md`.
 
 **Scripts (`scripts/`):**
 
@@ -227,6 +240,9 @@ The scripts emit JSON to stdout describing every output file:
 | "what's in the queue?" | REST | `curl http://HOST:8188/queue` (local) or `--host https://cloud.comfy.org` |
 | "cancel that" | REST | `curl -X POST http://HOST:8188/interrupt` |
 | "free GPU memory" | REST | `curl -X POST http://HOST:8188/free` |
+| **Standalone helpers (no ComfyUI server needed)** | | |
+| "generate music / sound effects from text" | reference | `references/audiocraft.md` (MusicGen/AudioGen Python pipeline) |
+| "segment / mask this object" | reference | `references/segment-anything.md` (SAM — masks feed inpainting) |
 
 ## Setup & Onboarding
 
@@ -510,6 +526,23 @@ curl -X POST "https://cloud.comfy.org/api/upload/image" \
   -H "X-API-Key: $COMFY_CLOUD_API_KEY" \
   -F "image=@photo.png" -F "type=input" -F "overwrite=true"
 ```
+
+## Standalone Generation Helpers (no ComfyUI required)
+
+Some generative-media tasks are simpler as a direct Python pipeline than as a
+ComfyUI graph. Two absorbed references cover this:
+
+- **Audio — MusicGen / AudioGen** (`references/audiocraft.md`): text-to-music,
+  text-to-sound-effects, melody/style conditioning, stereo output. Use when the
+  user wants music or sound effects and doesn't need a node graph.
+- **Segmentation — SAM** (`references/segment-anything.md`): zero-shot
+  point/box/mask-prompted masks that feed inpainting, img2img, and ControlNet
+  pipelines (e.g. `workflows/sdxl_inpaint.json`); also usable via SAM custom
+  nodes inside a graph.
+
+Decision rule: image/video pipelines with multi-step graphs → ComfyUI (Core
+Workflow above). Pure audio generation or quick mask extraction → the
+standalone Python references above.
 
 ## Cloud Specifics
 

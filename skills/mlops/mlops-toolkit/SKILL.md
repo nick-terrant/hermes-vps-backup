@@ -1,6 +1,6 @@
 ---
 name: mlops-toolkit
-description: "ML operations: local LLM inference (llama.cpp, GGUF, quantization, abliteration) and model evaluation (lm-evaluation-harness, Weights & Biases)."
+description: "ML operations: local LLM inference and serving (llama.cpp for CPU/edge, vLLM for GPU production, GGUF quantization, abliteration) and model evaluation (lm-evaluation-harness, Weights & Biases)."
 version: 1.0.0
 author: Hermes Agent (consolidated from local-llm, ml-evaluation)
 license: MIT
@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [mlops, llama.cpp, GGUF, Quantization, Abliteration, GODMODE, benchmarking, lm-eval-harness, wandb, experiment-tracking, sweeps]
-    supersedes: [local-llm, ml-evaluation, llama-cpp, obliteratus, godmode, evaluating-llms-harness, weights-and-biases]
+    supersedes: [local-llm, ml-evaluation, llama-cpp, obliteratus, godmode, evaluating-llms-harness, weights-and-biases, serving-llms-vllm]
 ---
 
 # MLOps Toolkit
@@ -72,11 +72,27 @@ print(out["choices"][0]["text"])
 | 24 GB | ~32B | Qwen3-32B |
 | 48 GB+ | ~72B+ | Qwen2.5-72B |
 
+### GPU Production Serving (vLLM)
+
+Use **vLLM** instead of llama.cpp when you need a production-grade OpenAI-compatible API on NVIDIA/AMD GPUs: continuous batching (~24x transformer throughput via PagedAttention), tensor parallelism for 30B-70B models, and AWQ/GPTQ/FP8 quantized serving.
+
+```bash
+pip install vllm
+vllm serve meta-llama/Llama-3-8B-Instruct            # OpenAI-compatible API on :8000
+vllm serve TheBloke/Llama-2-70B-AWQ --quantization awq --tensor-parallel-size 4
+```
+
+Decision guide: **llama.cpp** → CPU/edge, single-user, GGUF files. **vLLM** → multi-user production APIs, high throughput, multi-GPU. Both expose OpenAI-compatible endpoints (llama.cpp :8080, vLLM :8000), so client code is portable between them.
+
+Deep dives under `references/local-llm/`: `vllm-serving.md` (quick start, production + batch workflows, common issues), `vllm-server-deployment.md` (Docker/Kubernetes/load balancing), `vllm-optimization.md` (PagedAttention tuning, benchmarking), `vllm-quantization.md` (AWQ/GPTQ/FP8), `vllm-troubleshooting.md`. vLLM is also an `lm_eval --model vllm` backend (Section III).
+
 ## References
 
 | File | Contents |
 |------|----------|
 | `references/local-llm/*.md` | Quantization, conversion, abliteration, server config |
+| `references/local-llm/vllm-serving.md` | vLLM production serving — quick start, workflows, common issues |
+| `references/local-llm/vllm-*.md` | vLLM deep dives: deployment, optimization, quantization, troubleshooting |
 | `templates/local-llm/*` | Server config templates |
 | `scripts/local-llm/*` | Quantization, conversion, server scripts |
 
