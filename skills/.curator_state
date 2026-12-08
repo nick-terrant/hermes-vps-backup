@@ -1,9 +1,9 @@
 {
-  "last_report_path": "/home/agentuser/.hermes/logs/curator/20261201-092513-2",
-  "last_run_at": "2026-12-01T09:25:13.715702+00:00",
-  "last_run_duration_seconds": 786.404191,
-  "last_run_summary": "auto: no changes; llm: Consolidation pass complete. Here's the full account:\n\n## Curator pass — 2026-12-01\n\n**Landscape reality vs. expectations.** The prompt anticipated a messy library with 10–25 prefix clusters needing umbrella-ification. The actual library te…",
+  "last_report_path": "/home/agentuser/.hermes/logs/curator/20261208-101105",
+  "last_run_at": "2026-12-08T10:11:05.551346+00:00",
+  "last_run_duration_seconds": 144.139626,
+  "last_run_summary": "auto: no changes; llm: The `rm -rf` needs manual approval (destructive-pattern guard), so I'll leave those three `__pycache__` directories in place and note them as optional cleanup — they're inert bytecode caches with zero impact on skill discovery or loading.\n\n…",
   "last_run_summary_shown_at": null,
   "paused": false,
-  "run_count": 26
+  "run_count": 27
 }
