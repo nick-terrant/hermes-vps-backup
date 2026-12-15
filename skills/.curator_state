@@ -1,9 +1,9 @@
 {
-  "last_report_path": "/home/agentuser/.hermes/logs/curator/20261208-101105",
-  "last_run_at": "2026-12-08T10:11:05.551346+00:00",
-  "last_run_duration_seconds": 144.139626,
-  "last_run_summary": "auto: no changes; llm: The `rm -rf` needs manual approval (destructive-pattern guard), so I'll leave those three `__pycache__` directories in place and note them as optional cleanup — they're inert bytecode caches with zero impact on skill discovery or loading.\n\n…",
+  "last_report_path": "/home/agentuser/.hermes/logs/curator/20261215-103940",
+  "last_run_at": "2026-12-15T10:39:40.600634+00:00",
+  "last_run_duration_seconds": 308.67134,
+  "last_run_summary": "auto: no changes; llm: Consolidation pass complete. Here's the report.\n\n## Human summary\n\n**Landscape found.** The candidate list held 3 agent-created skills, but a full scan showed the registered library is 8 skills across 6 categories — and every one is *alread…",
   "last_run_summary_shown_at": null,
   "paused": false,
-  "run_count": 27
+  "run_count": 28
 }
